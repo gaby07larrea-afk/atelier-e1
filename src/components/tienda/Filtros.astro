@@ -1,0 +1,58 @@
+---
+/*
+  Sección "Filtros" de Colecciones (id: filtros).
+  Botones para filtrar los productos por color. Usa aria-pressed para que
+  los lectores de pantalla sepan cuál está activo.
+*/
+const opciones = [
+  { valor: "todos", texto: "Todos" },
+  { valor: "burdeos", texto: "Burdeos" },
+  { valor: "tan", texto: "Tan" },
+  { valor: "cream", texto: "Cream" },
+  { valor: "grey", texto: "Grey" },
+];
+---
+
+<div id="filtros" role="group" aria-label="Filtrar productos por color" class="mt-8">
+  <ul class="flex flex-wrap gap-3">
+    {
+      opciones.map((opcion, indice) => (
+        <li>
+          <button
+            type="button"
+            data-filtro={opcion.valor}
+            aria-pressed={indice === 0 ? "true" : "false"}
+            class="rounded-marca borde-marca bg-fondo px-4 py-2 text-texto transition aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-marca-contraste motion-reduce:transition-none"
+          >
+            {opcion.texto}
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>("[data-filtro]");
+  const productos = document.querySelectorAll<HTMLElement>("[data-producto]");
+  const estado = document.getElementById("estado-filtro");
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const filtro = boton.dataset.filtro;
+      let visibles = 0;
+
+      botones.forEach((otro) => otro.setAttribute("aria-pressed", String(otro === boton)));
+
+      productos.forEach((producto) => {
+        const coincide = filtro === "todos" || producto.dataset.color === filtro;
+        producto.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+
+      if (estado) {
+        estado.textContent = `Mostrando ${visibles} ${visibles === 1 ? "producto" : "productos"}`;
+      }
+    });
+  });
+</script>

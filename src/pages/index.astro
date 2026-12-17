@@ -1,0 +1,19 @@
+---
+/*
+  Página de inicio (ruta "/").
+  Una página solo importa el Layout y ordena las secciones.
+  Para añadir una sección: créala en src/components/inicio/ e impórtala aquí.
+*/
+import Layout from "../layouts/Layout.astro";
+import HeroModelo from "../components/inicio/HeroModelo.astro";
+import Artesania from "../components/inicio/Artesania.astro";
+import Destacados from "../components/inicio/Destacados.astro";
+import EstiloDeVida from "../components/inicio/EstiloDeVida.astro";
+---
+
+<Layout title="Atelier | Carteras y accesorios de piel">
+  <HeroModelo />
+  <Artesania />
+  <Destacados />
+  <EstiloDeVida />
+</Layout>

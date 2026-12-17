@@ -1,0 +1,35 @@
+---
+/*
+  Sección "Hero con Modelo" de Inicio (id: hero-modelo).
+  Lleva el <h1> de la página. Celular: texto arriba e imagen abajo.
+  Computadora: dos columnas, texto a la izquierda e imagen a la derecha.
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import heroModelo from "@pack/imagenes/hero-modelo.jpg";
+---
+
+<Seccion id="hero-modelo">
+  <div class="grid items-center gap-10 md:grid-cols-2">
+    <div>
+      <p class="text-sm tracking-widest text-texto-suave uppercase">Atelier</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+        Carteras y accesorios de piel, hechos a mano
+      </h1>
+      <p class="mt-6 text-lg text-texto-suave" data-revelar>
+        Diseño atemporal y artesanía incomparable en cada detalle.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4" data-revelar>
+        <Boton href="/tienda">Ver colecciones</Boton>
+        <Boton href="/nosotros" variante="secundario">Conocer la marca</Boton>
+      </div>
+    </div>
+    <Image
+      src={heroModelo}
+      alt="Bolsos de piel apilados en tonos verde oliva, negro y burdeos"
+      class="w-full rounded-marca borde-marca"
+      loading="eager"
+    />
+  </div>
+</Seccion>

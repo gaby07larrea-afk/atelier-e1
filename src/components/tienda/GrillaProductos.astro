@@ -1,0 +1,112 @@
+---
+/*
+  Sección "Grilla de productos" de Colecciones (id: grilla-productos).
+  Lleva el <h1> de la página. Los filtros entran por el slot "filtros".
+  Celular: 1 columna. Tablet: 2. Computadora: 3.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+import { productos } from "../../datos/productos";
+import bolsoBurdeos from "@pack/imagenes/bolso-extra-1.jpeg";
+import bolsoTan from "@pack/imagenes/bolso-editorial-2.jpeg";
+import bolsoCream from "@pack/imagenes/alma-morado1.jpeg";
+import almaCaramelo1 from "@pack/imagenes/alma-caramelo-1.jpeg";
+import miniVerde1 from "@pack/imagenes/mini-verde-1.jpeg";
+import shoulderOliva1 from "@pack/imagenes/shoulder-oliva-1.jpeg";
+
+/* Vistas secundarias para el efecto hover tipo Polène / Marcella */
+import vistaBurdeosAlt from "@pack/imagenes/bolso-burdeos.jpg";
+import vistaTanAlt from "@pack/imagenes/bolso-tan.jpg";
+import vistaCreamAlt from "@pack/imagenes/bolso-cream.jpg";
+import vistaModeloAlt from "@pack/imagenes/hero-modelo.jpg";
+
+/* Foto opcional del Tote Grey: si el archivo no existe, se muestra un recuadro. */
+const fotoTote = Object.values(
+  import.meta.glob<ImageMetadata>("../../../pack/imagenes/tote-grey.*", {
+    eager: true,
+    import: "default",
+  }),
+)[0];
+
+const imagenes: Record<string, ImageMetadata | undefined> = {
+  "bolso-burdeos": bolsoBurdeos,
+  "bolso-tan": bolsoTan,
+  "bolso-cream": bolsoCream,
+  "alma-caramelo-1": almaCaramelo1,
+  "mini-verde-1": miniVerde1,
+  "shoulder-oliva-1": shoulderOliva1,
+  "tote-grey": fotoTote,
+};
+
+const imagenesHover: Record<string, ImageMetadata | undefined> = {
+  "bolso-burdeos": vistaBurdeosAlt,
+  "bolso-tan": vistaTanAlt,
+  "bolso-cream": vistaCreamAlt,
+  "alma-caramelo-1": vistaModeloAlt,
+  "mini-verde-1": vistaCreamAlt,
+  "shoulder-oliva-1": vistaBurdeosAlt,
+};
+---
+
+<section id="grilla-productos" class="py-16 md:py-24">
+  <Contenedor>
+    <p class="text-sm tracking-widest text-texto-suave uppercase">Colecciones</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+      Nuestras colecciones
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-texto-suave" data-revelar>
+      Carteras, bolsos y accesorios de piel, diseñados con líneas limpias y hechos a mano.
+    </p>
+
+    <slot name="filtros" />
+
+    <p id="estado-filtro" role="status" class="sr-only"></p>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3" data-revelar-cascada>
+      {
+        productos.map((producto) => {
+          const imagen = imagenes[producto.id];
+          const imagenHover = imagenesHover[producto.id];
+          return (
+            <li
+              data-producto
+              data-color={producto.color}
+              class="group rounded-marca borde-marca bg-superficie p-4 transition-colors duration-300"
+            >
+              {imagen ? (
+                <div class="relative aspect-[3/4] w-full overflow-hidden rounded-marca bg-fondo">
+                  <Image
+                    src={imagen}
+                    alt={producto.alt}
+                    class={`h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] ${
+                      imagenHover ? "group-hover:opacity-0" : ""
+                    }`}
+                  />
+                  {imagenHover && (
+                    <Image
+                      src={imagenHover}
+                      alt={`${producto.nombre} — vista alternativa`}
+                      class="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+                    />
+                  )}
+                </div>
+              ) : (
+                <div class="flex aspect-[3/4] items-center justify-center rounded-marca borde-marca bg-fondo text-texto-suave">
+                  Foto próximamente
+                </div>
+              )}
+
+              <div class="mt-4 flex items-baseline justify-between gap-2">
+                <h2 class="text-xl font-bold">{producto.nombre}</h2>
+                <span class="text-xs tracking-widest text-texto-suave uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  Ver pieza
+                </span>
+              </div>
+              <p class="mt-1 text-texto-suave">{producto.detalle}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Contenedor>
+</section>

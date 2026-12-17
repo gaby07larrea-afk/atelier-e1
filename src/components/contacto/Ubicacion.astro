@@ -1,0 +1,34 @@
+---
+/*
+  Sección "Ubicación" de Contacto (id: ubicacion).
+  Dirección y horario del taller. Cambia los textos de abajo si hace falta.
+*/
+import Seccion from "../ui/Seccion.astro";
+import { sitio } from "../../datos/sitio";
+
+const datos = [
+  { etiqueta: "Dirección", valor: "Calle de los Artesanos 123" },
+  { etiqueta: "Horario", valor: "Lunes a viernes, de 9:00 a 17:00. Visitas con cita previa." },
+];
+---
+
+<div class="bg-superficie">
+  <Seccion id="ubicacion" etiqueta="Ubicación" titulo="Visita nuestro taller">
+    <dl class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+      {
+        datos.map((dato) => (
+          <div class="rounded-marca borde-marca bg-fondo p-6">
+            <dt class="text-sm tracking-widest text-texto-suave uppercase">{dato.etiqueta}</dt>
+            <dd class="mt-2 text-lg">{dato.valor}</dd>
+          </div>
+        ))
+      }
+      <div class="rounded-marca borde-marca bg-fondo p-6">
+        <dt class="text-sm tracking-widest text-texto-suave uppercase">Correo</dt>
+        <dd class="mt-2 text-lg">
+          <a href={`mailto:${sitio.correo}`} class="underline">{sitio.correo}</a>
+        </dd>
+      </div>
+    </dl>
+  </Seccion>
+</div>

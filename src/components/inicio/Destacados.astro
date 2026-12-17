@@ -1,0 +1,54 @@
+---
+/*
+  Sección "Destacados" de Inicio (id: destacados).
+  Grilla de productos: 1 columna en celular, 3 en computadora.
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import bolsoBurdeos from "@pack/imagenes/bolso-burdeos.jpg";
+import bolsoTan from "@pack/imagenes/bolso-tan.jpg";
+import bolsoCream from "@pack/imagenes/bolso-cream.jpg";
+
+const productos = [
+  {
+    nombre: "Bolso Alma Burdeos",
+    detalle: "Piel de lujo, hecha a mano.",
+    imagen: bolsoBurdeos,
+    alt: "Bolso de piel celeste sostenido por una modelo con medias rojas",
+  },
+  {
+    nombre: "Bolso Alma Tan",
+    detalle: "Piel de lujo, hecha a mano.",
+    imagen: bolsoTan,
+    alt: "Bolso de piel oscuro sobre la cajuela de un auto amarillo",
+  },
+  {
+    nombre: "Bolso Alma Cream",
+    detalle: "Piel de lujo, hecha a mano.",
+    imagen: bolsoCream,
+    alt: "Mujer recostada en un sofá verde sosteniendo un bolso de piel oscuro",
+  },
+];
+---
+
+<Seccion id="destacados" etiqueta="Colección" titulo="Piezas destacadas">
+  <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3" data-revelar-cascada>
+    {
+      productos.map((producto) => (
+        <li class="rounded-marca borde-marca bg-superficie p-4">
+          <Image
+            src={producto.imagen}
+            alt={producto.alt}
+            class="aspect-[3/4] w-full rounded-marca object-cover"
+          />
+          <h3 class="mt-4 text-xl font-bold">{producto.nombre}</h3>
+          <p class="mt-1 text-texto-suave">{producto.detalle}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-10" data-revelar>
+    <Boton href="/tienda">Ver todas las colecciones</Boton>
+  </div>
+</Seccion>

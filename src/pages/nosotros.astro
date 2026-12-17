@@ -1,0 +1,16 @@
+---
+/*
+  Página de La Marca (ruta "/nosotros").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import HistoriaTaller from "../components/nosotros/HistoriaTaller.astro";
+import FilosofiaMateriales from "../components/nosotros/FilosofiaMateriales.astro";
+import ProcesoArtesanal from "../components/nosotros/ProcesoArtesanal.astro";
+---
+
+<Layout title="La Marca | Atelier">
+  <HistoriaTaller />
+  <FilosofiaMateriales />
+  <ProcesoArtesanal />
+</Layout>

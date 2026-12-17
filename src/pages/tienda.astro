@@ -1,0 +1,15 @@
+---
+/*
+  Página de colecciones (ruta "/tienda").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import GrillaProductos from "../components/tienda/GrillaProductos.astro";
+import Filtros from "../components/tienda/Filtros.astro";
+---
+
+<Layout title="Colecciones | Atelier">
+  <GrillaProductos>
+    <Filtros slot="filtros" />
+  </GrillaProductos>
+</Layout>

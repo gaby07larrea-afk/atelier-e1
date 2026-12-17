@@ -1,0 +1,33 @@
+---
+/*
+  Sección "Historia del taller" de La Marca (id: historia-taller).
+  Lleva el <h1> de la página. Celular: texto arriba e imagen abajo.
+  Computadora: dos columnas.
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import bolsoCream from "@pack/imagenes/bolso-cream.jpg";
+---
+
+<Seccion id="historia-taller">
+  <div class="grid items-center gap-10 md:grid-cols-2">
+    <div>
+      <p class="text-sm tracking-widest text-texto-suave uppercase">La marca</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+        La historia de nuestro taller
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed text-texto-suave" data-revelar>
+        Atelier nació con una idea simple: hacer carteras y accesorios de piel que duren muchos
+        años. Seguimos trabajando igual, con pocas piezas, hechas a mano y con atención a cada
+        detalle.
+      </p>
+    </div>
+    <div class="group overflow-hidden rounded-marca borde-marca bg-superficie p-2">
+      <Image
+        src={bolsoCream}
+        alt="Mujer recostada en un sofá verde sosteniendo un bolso de piel oscuro"
+        class="aspect-[4/5] w-full rounded-marca object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+      />
+    </div>
+  </div>
+</Seccion>

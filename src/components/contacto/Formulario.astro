@@ -1,0 +1,72 @@
+---
+/*
+  Sección "Formulario de atención" de Contacto (id: formulario).
+  Lleva el <h1> de la página. Todos los campos tienen etiqueta visible.
+  El envío es de demostración: muestra una confirmación y no manda el mensaje.
+*/
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import { Image } from "astro:assets";
+import fotoEditorial from "@pack/imagenes/bolso-azul-3.jpeg";
+
+const campo = "mt-2 w-full rounded-marca borde-marca bg-fondo px-4 py-3 text-texto";
+---
+
+<Seccion id="formulario">
+  <div class="grid items-start gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <p class="text-sm tracking-widest text-texto-suave uppercase">Contacto</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+        Escríbenos
+      </h1>
+      <p class="mt-6 text-lg text-texto-suave" data-revelar>
+        Cuéntanos qué necesitas y te responderemos pronto.
+      </p>
+
+      <form id="form-contacto" class="mt-10 grid gap-6" data-revelar>
+        <div>
+          <label for="contacto-nombre" class="font-bold">Nombre</label>
+          <input id="contacto-nombre" name="nombre" type="text" autocomplete="name" required class={campo} />
+        </div>
+        <div>
+          <label for="contacto-correo" class="font-bold">Correo electrónico</label>
+          <input id="contacto-correo" name="correo" type="email" autocomplete="email" required class={campo} />
+        </div>
+        <div>
+          <label for="contacto-mensaje" class="font-bold">Mensaje</label>
+          <textarea id="contacto-mensaje" name="mensaje" rows="5" required class={campo}></textarea>
+        </div>
+        <div>
+          <Boton type="submit">Enviar mensaje</Boton>
+        </div>
+        <p id="estado-contacto" role="status" class="font-bold"></p>
+      </form>
+    </div>
+
+    <aside class="lg:col-span-5 lg:sticky lg:top-24" data-revelar>
+      <div class="group overflow-hidden rounded-marca borde-marca bg-superficie p-3">
+        <div class="overflow-hidden rounded-marca">
+          <Image
+            src={fotoEditorial}
+            alt="Bolso azul de Atelier en campaña editorial"
+            class="aspect-[3/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        </div>
+        <p class="mt-3 px-1 text-xs tracking-widest text-texto-suave uppercase">
+          Atelier · Atención personalizada
+        </p>
+      </div>
+    </aside>
+  </div>
+</Seccion>
+
+<script>
+  const formulario = document.getElementById("form-contacto") as HTMLFormElement | null;
+  const estado = document.getElementById("estado-contacto");
+
+  formulario?.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    formulario.reset();
+    if (estado) estado.textContent = "Gracias por escribirnos. Te responderemos pronto.";
+  });
+</script>

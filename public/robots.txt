@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atelier-e1.gaby07larrea.workers.dev/sitemap-index.xml

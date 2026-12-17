@@ -1,0 +1,44 @@
+---
+/*
+  Sección "Bloque Artesanía" de Inicio (id: artesania).
+  Celular: imagen arriba y texto abajo. Computadora: dos columnas.
+  Fondo de superficie para separarla de las demás secciones.
+*/
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import bolsoTan from "@pack/imagenes/bolso-tan.jpg";
+
+const puntos = [
+  { titulo: "Piel seleccionada", detalle: "Elegimos cada piel por su textura y su durabilidad." },
+  { titulo: "Costura a mano", detalle: "Cada pieza se corta y se cose en el taller, una a una." },
+  { titulo: "Acabados duraderos", detalle: "Bordes y herrajes cuidados para que el bolso envejezca bien." },
+];
+---
+
+<div class="bg-superficie">
+  <Seccion id="artesania" etiqueta="Artesanía" titulo="Hecho a mano, pensado para durar">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <Image
+        src={bolsoTan}
+        alt="Bolso de piel oscuro sobre la cajuela de un auto amarillo"
+        class="w-full rounded-marca borde-marca"
+      />
+      <div>
+        <p class="text-lg text-texto-suave" data-revelar>
+          Cada pieza de Atelier nace en el taller. Seleccionamos la piel con cuidado, la cortamos y
+          la cosemos a mano para lograr un diseño atemporal.
+        </p>
+        <ul class="mt-8 grid gap-6" data-revelar-cascada>
+          {
+            puntos.map((punto) => (
+              <li class="border-l border-borde pl-4">
+                <h3 class="text-xl font-bold">{punto.titulo}</h3>
+                <p class="mt-1 text-texto-suave">{punto.detalle}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Seccion>
+</div>

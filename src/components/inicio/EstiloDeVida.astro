@@ -1,0 +1,26 @@
+---
+/*
+  Sección "Estilo de Vida" de Inicio (id: estilo-de-vida).
+  Banda oscura de ancho completo, con texto claro y un botón a Contacto.
+*/
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+---
+
+<div class="bg-texto text-fondo">
+  <Seccion id="estilo-de-vida">
+    <div class="max-w-2xl">
+      <p class="text-sm tracking-widest uppercase">Estilo de vida</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight md:text-5xl" data-revelar>
+        Un estilo para cada día
+      </h2>
+      <p class="mt-6 text-lg" data-revelar>
+        De la oficina a una cena, las piezas de Atelier acompañan tu rutina con una elegancia
+        minimalista.
+      </p>
+      <div class="mt-8" data-revelar>
+        <Boton href="/contacto">Escríbenos</Boton>
+      </div>
+    </div>
+  </Seccion>
+</div>

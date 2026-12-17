@@ -1,0 +1,47 @@
+---
+/*
+  Sección "Filosofía de materiales éticos" de La Marca (id: filosofia-materiales).
+  Tres principios en tarjetas: 1 columna en celular, 3 en computadora.
+*/
+import Seccion from "../ui/Seccion.astro";
+
+const principios = [
+  {
+    numero: "01",
+    titulo: "Piel responsable",
+    detalle: "Elegimos proveedores que cuidan el agua y los procesos de curtido.",
+  },
+  {
+    numero: "02",
+    titulo: "Menos desperdicio",
+    detalle: "Aprovechamos cada corte para producir solo lo necesario.",
+  },
+  {
+    numero: "03",
+    titulo: "Hecho para durar",
+    detalle: "Una pieza que dura años es la forma más simple de cuidar el entorno.",
+  },
+];
+---
+
+<div class="bg-superficie">
+  <Seccion
+    id="filosofia-materiales"
+    etiqueta="Filosofía"
+    titulo="Materiales éticos"
+  >
+    <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+      {
+        principios.map((principio) => (
+          <li class="group rounded-marca borde-marca bg-fondo/80 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-fondo hover:shadow-sm">
+            <span class="block text-xs font-semibold tracking-widest text-texto-suave uppercase transition-colors duration-300 group-hover:text-texto">
+              {principio.numero}
+            </span>
+            <h3 class="mt-3 text-xl font-bold">{principio.titulo}</h3>
+            <p class="mt-2 leading-relaxed text-texto-suave">{principio.detalle}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+</div>

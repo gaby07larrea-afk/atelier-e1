@@ -1,0 +1,50 @@
+---
+/*
+  Sección "Proceso artesanal" de La Marca (id: proceso-artesanal).
+  Lista numerada con los pasos del taller.
+*/
+import Seccion from "../ui/Seccion.astro";
+
+const pasos = [
+  {
+    titulo: "Diseño",
+    detalle: "Dibujamos cada pieza con líneas simples y proporciones cuidadas.",
+  },
+  {
+    titulo: "Selección de la piel",
+    detalle: "Revisamos la textura y el color antes de cortar.",
+  },
+  {
+    titulo: "Corte y costura",
+    detalle: "Cortamos y cosemos a mano, una pieza a la vez.",
+  },
+  {
+    titulo: "Acabados",
+    detalle: "Pulimos bordes y colocamos los herrajes para el control final.",
+  },
+];
+---
+
+<Seccion id="proceso-artesanal" etiqueta="Proceso" titulo="Así hacemos cada pieza">
+  <ol class="grid gap-6 md:grid-cols-2" data-revelar-cascada>
+    {
+      pasos.map((paso, indice) => {
+        const numeroPaso = String(indice + 1).padStart(2, "0");
+        return (
+          <li class="group rounded-marca borde-marca bg-superficie/60 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-superficie hover:shadow-sm">
+            <div class="flex items-center justify-between gap-4 border-b border-borde/70 pb-3">
+              <p class="text-xs font-semibold tracking-widest text-texto-suave uppercase">
+                Paso {numeroPaso}
+              </p>
+              <span class="text-xs tracking-widest text-texto-suave/70 transition-colors duration-300 group-hover:text-texto">
+                Taller Atelier
+              </span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold">{paso.titulo}</h3>
+            <p class="mt-2 leading-relaxed text-texto-suave">{paso.detalle}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</Seccion>
